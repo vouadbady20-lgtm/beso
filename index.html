@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بيسو فور سويت اند ميلك بار | كعك الأعياد والحفلات وسلطة الفواكه والمشروبات</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Great+Vibes&family=Cormorant+Garamond:wght@600&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#fff8f3;--surface:#ffffff;--text:#3b2230;--muted:#7a5d6b;
+  --accent:#d6336c;--accent-text:#ffffff;--soft:#ffe3ec;--border:#f2d6df;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1c1218;--surface:#2a1b23;--text:#fbeaf0;--muted:#c9a8b6;
+    --accent:#f06595;--accent-text:#2a0f1b;--soft:#3a2230;--border:#4a2e3d;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1c1218;--surface:#2a1b23;--text:#fbeaf0;--muted:#c9a8b6;
+  --accent:#f06595;--accent-text:#2a0f1b;--soft:#3a2230;--border:#4a2e3d;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Tajawal",system-ui,sans-serif;line-height:1.7}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:12px 20px}
+.logo{font-weight:800;font-size:1.25rem;color:var(--accent)}
+nav{display:flex;gap:16px;font-size:.95rem;overflow-x:auto}
+nav a{color:var(--text);text-decoration:none;white-space:nowrap}
+.logo.brand{font-family:"Great Vibes","Brush Script MT",cursive;font-weight:400;font-size:1.7rem;line-height:1.2}
+.brand-lg{margin-bottom:6px}
+.brand-lg span{display:block;font-family:"Great Vibes","Brush Script MT",cursive;font-size:clamp(3.6rem,18vw,6rem);line-height:1.1;color:var(--accent)}
+.brand-lg small{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.hero{text-align:center;padding:56px 20px 48px;background:linear-gradient(180deg,var(--soft),var(--bg))}
+.hero .emoji{font-size:3.5rem}
+h1{font-size:clamp(1.8rem,7vw,3rem);margin:8px 0;font-weight:800}
+.hero p{max-width:34rem;margin:0 auto 24px;color:var(--muted);font-size:1.05rem}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-text);padding:12px 28px;border-radius:999px;text-decoration:none;font-weight:700}
+section{padding:44px 20px;max-width:960px;margin:0 auto}
+h2{text-align:center;font-size:1.6rem;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;text-align:center}
+.card .e{font-size:2.4rem}
+.card h3{margin:8px 0 4px;font-size:1.15rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.gal figure{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px 10px;text-align:center}
+.gal svg{width:100%;max-width:120px;height:auto}
+.ph{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:var(--soft)}
+.gal .ph svg{position:absolute;inset:8%;width:84%;height:84%;max-width:none}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal figcaption{margin-top:6px;font-weight:700;font-size:.95rem}
+.steps{counter-reset:s;display:grid;gap:12px}
+.step{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--accent-text);display:grid;place-items:center;font-weight:800}
+.contact{text-align:center;background:var(--soft);border-radius:24px;margin:0 16px 32px;max-width:none}
+.contact p{margin:6px 0;color:var(--muted)}
+.contact strong{color:var(--text)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 28px}
+.add{margin-top:8px;width:100%;border:0;border-radius:999px;background:var(--accent);color:var(--accent-text);font:inherit;font-weight:700;padding:8px;cursor:pointer}
+#cartbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;display:none}
+#cartbar button{width:100%;border:0;font:inherit;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+#cart{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.45);display:none;align-items:flex-end}
+#cart.open{display:flex}
+.sheet{background:var(--bg);width:100%;max-height:90%;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--border)}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:1.15rem;cursor:pointer}
+.sheet input,.sheet textarea{width:100%;margin-top:10px;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit}
+.sheet .note{color:var(--muted);font-size:.9rem}
+.sheet .btn{display:block;text-align:center;width:100%;border:0;font:inherit;font-weight:700;cursor:pointer;margin-top:10px}
+.sheet .btn.alt{background:var(--soft);color:var(--text)}
+footer{padding-bottom:90px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo brand" dir="ltr">Beso for Sweet &amp; Milk Bar</div>
+  <nav><a href="#services">خدماتنا</a><a href="#order">الطلب</a><a href="#contact">تواصل</a></nav>
+</header>
+
+<div class="hero">
+  <div class="brand-lg" dir="ltr"><span>Beso</span><small>✦ for Sweet &amp; Milk Bar ✦</small></div>
+  <div class="emoji">🎂🍓🥤</div>
+  <h1>نصنع لحظاتكم حلوة</h1>
+  <p>كعك أعياد الميلاد والحفلات، سلطة فواكه طازجة، ومشروبات منعشة، كلها بصناعة يدوية وطعم يليق بمناسبتكم.</p>
+  <a class="btn" href="#gallery">اطلب الآن</a>
+</div>
+
+<section id="services">
+  <h2>ماذا نقدّم؟</h2>
+  <div class="grid">
+    <div class="card"><div class="e">🎂</div><h3>كعك أعياد الميلاد</h3><p>بتصاميم وألوان ونكهات حسب رغبتك.</p></div>
+    <div class="card"><div class="e">🎉</div><h3>كعك الحفلات</h3><p>أحجام مناسبة للمناسبات الصغيرة والكبيرة.</p></div>
+    <div class="card"><div class="e">🍓</div><h3>سلطة الفواكه</h3><p>فواكه موسمية طازجة بتقديم أنيق.</p></div>
+    <div class="card"><div class="e">🥤</div><h3>المشروبات</h3><p>عصائر وكوكتيلات ومشروبات باردة وساخنة.</p></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>قائمتنا: أضف ما تريد إلى السلة</h2>
+  <div class="gal">
+    <figure><div class="ph"><img src="images/cake1.jpg" alt="كعكة عيد ميلاد" loading="lazy"><svg viewBox="0 0 120 120" role="img" aria-label="كعكة عيد ميلاد"><rect x="20" y="62" width="80" height="40" rx="8" fill="#f8a5c2"/><rect x="20" y="62" width="80" height="14" rx="7" fill="#fff"/><rect x="30" y="40" width="60" height="24" rx="6" fill="#fcd5e0"/><rect x="30" y="40" width="60" height="10" rx="5" fill="#fff"/><rect x="58" y="20" width="4" height="20" fill="#4dabf7"/><ellipse cx="60" cy="16" rx="4" ry="6" fill="#ffa94d"/><circle cx="38" cy="86" r="4" fill="#d6336c"/><circle cx="60" cy="90" r="4" fill="#d6336c"/><circle cx="82" cy="86" r="4" fill="#d6336c"/></svg></div><figcaption>كعكة عيد ميلاد</figcaption></figure>
+    <figure><div class="ph"><img src="images/cake2.jpg" alt="كعك الحفلات" loading="lazy"><svg viewBox="0 0 120 120" role="img" aria-label="كعك الحفلات"><path d="M32 70h56l-8 34H40z" fill="#e599f7"/><path d="M28 70c0-22 14-34 32-34s32 12 32 34z" fill="#ffd8a8"/><path d="M34 66c0-14 10-22 26-22s26 8 26 22z" fill="#fff"/><circle cx="60" cy="34" r="7" fill="#e03131"/></svg></div><figcaption>كعك الحفلات</figcaption></figure>
+    <figure><div class="ph"><img src="images/drink1.jpg" alt="ميلك شيك" loading="lazy"><svg viewBox="0 0 120 120" role="img" aria-label="ميلك شيك"><path d="M34 36h52l-6 64H40z" fill="#fff4f8" stroke="#d6336c" stroke-width="3"/><path d="M37 52h46l-4 48H41z" fill="#f8a5c2"/><ellipse cx="60" cy="34" rx="22" ry="9" fill="#fff" stroke="#d6336c" stroke-width="2"/><rect x="64" y="8" width="5" height="30" rx="2" fill="#4dabf7" transform="rotate(14 66 22)"/></svg></div><figcaption>ميلك شيك</figcaption></figure>
+    <figure><div class="ph"><img src="images/juice1.jpg" alt="عصير برتقال" loading="lazy"><svg viewBox="0 0 120 120" role="img" aria-label="عصير برتقال"><path d="M34 30h52l-6 72H40z" fill="#fff" fill-opacity=".5" stroke="#f08c00" stroke-width="3"/><path d="M36 48h48l-4 54H40z" fill="#ffa94d"/><circle cx="86" cy="34" r="16" fill="#ffa94d"/><circle cx="86" cy="34" r="11" fill="#ffd8a8"/><path d="M86 23v22M75 34h22M78 26l16 16M94 26L78 42" stroke="#fff" stroke-width="1.5"/></svg></div><figcaption>عصير برتقال</figcaption></figure>
+    <figure><div class="ph"><img src="images/juice2.jpg" alt="عصير فراولة" loading="lazy"><svg viewBox="0 0 120 120" role="img" aria-label="عصير فراولة"><path d="M34 30h52l-6 72H40z" fill="#fff" fill-opacity=".5" stroke="#e03131" stroke-width="3"/><path d="M36 48h48l-4 54H40z" fill="#ff6b81"/><path d="M82 20c10 0 16 8 14 18-2 8-10 12-14 12s-12-4-14-12c-2-10 4-18 14-18z" fill="#e03131"/><path d="M76 18l6 6 6-6" stroke="#2f9e44" stroke-width="3" fill="none"/></svg></div><figcaption>عصير فراولة</figcaption></figure>
+    <figure><div class="ph"><img src="images/salad1.jpg" alt="سلطة فواكه" loading="lazy"><svg viewBox="0 0 120 120" role="img" aria-label="سلطة فواكه"><circle cx="38" cy="52" r="12" fill="#e03131"/><circle cx="60" cy="46" r="12" fill="#94d82d"/><circle cx="82" cy="52" r="12" fill="#ffa94d"/><circle cx="50" cy="38" r="9" fill="#ae3ec9"/><circle cx="72" cy="38" r="9" fill="#ffd43b"/><path d="M16 58h88c0 28-18 44-44 44S16 86 16 58z" fill="#74c0fc"/></svg></div><figcaption>سلطة فواكه</figcaption></figure>
+  </div>
+</section>
+
+<section id="order">
+  <h2>كيف تطلب؟</h2>
+  <div class="steps">
+    <div class="step">اختر ما تريده: كعكة أو سلطة فواكه أو مشروبات.</div>
+    <div class="step">أخبرنا بالمناسبة وعدد الأشخاص والتاريخ.</div>
+    <div class="step">نؤكد التفاصيل والسعر، ونجهّز طلبك في الموعد.</div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>تواصل معنا</h2>
+  <p>الهاتف / واتساب: <strong dir="ltr">42745477</strong></p>
+  <p><a class="btn" href="https://wa.me/22242745477" target="_blank" rel="noopener">تواصل عبر واتساب</a> <a class="btn" href="tel:+22242745477">اتصل بنا</a></p>
+  <p>العنوان: <strong>مدينة الزويرات، عند مجمع محمد الفاتح</strong></p>
+  <p>ساعات العمل: <strong>مفتوح دائماً</strong></p>
+</section>
+
+<footer>© بيسو فور سويت اند ميلك بار (Beso for Sweet &amp; Milk Bar)، جميع الحقوق محفوظة</footer>
+<div id="cartbar"><button type="button" class="btn" id="openCart"></button></div>
+<div id="cart"><div class="sheet">
+  <h2 style="margin-top:0">سلة الطلب</h2>
+  <div id="items"></div>
+  <input id="cname" placeholder="الاسم (اختياري)">
+  <textarea id="cnote" rows="2" placeholder="ملاحظات: التاريخ، النكهة، العنوان..."></textarea>
+  <p class="note">سيفتح واتساب برسالة جاهزة، اضغط «إرسال» ليصلنا طلبك.</p>
+  <a class="btn" id="send" target="_blank" rel="noopener">أرسل الطلب عبر واتساب</a>
+  <button type="button" class="btn alt" id="closeCart">متابعة التسوق</button>
+</div></div>
+<script>
+(function(){
+var PHONE="22242745477",cart={};
+function $(i){return document.getElementById(i)}
+document.querySelectorAll('.ph img').forEach(function(i){function rm(){i.remove()}i.addEventListener('error',rm);if(i.complete&&i.naturalWidth===0)rm()});
+function btn(t,fn){var b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',fn);return b}
+function total(){var t=0;for(var k in cart)t+=cart[k];return t}
+function link(){
+  var L=['السلام عليكم، أريد طلب:'];
+  for(var k in cart)L.push('- '+k+' × '+cart[k]);
+  var n=$('cname').value.trim(),o=$('cnote').value.trim();
+  if(n)L.push('الاسم: '+n);
+  if(o)L.push('ملاحظات: '+o);
+  $('send').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(L.join('\n'));
+}
+function render(){
+  var box=$('items');box.innerHTML='';var t=total();
+  $('cartbar').style.display=t?'block':'none';
+  $('openCart').textContent='🛒 السلة ('+t+') — عرض الطلب';
+  Object.keys(cart).forEach(function(k){
+    var r=document.createElement('div');r.className='row';
+    var s=document.createElement('span');s.textContent=k;
+    var q=document.createElement('div');q.className='qty';
+    var c=document.createElement('b');c.textContent=cart[k];
+    q.appendChild(btn('−',function(){cart[k]--;if(cart[k]<=0)delete cart[k];render()}));
+    q.appendChild(c);
+    q.appendChild(btn('+',function(){cart[k]++;render()}));
+    r.appendChild(s);r.appendChild(q);box.appendChild(r);
+  });
+  if(!t){box.textContent='السلة فارغة.';$('cart').classList.remove('open')}
+  link();
+}
+document.querySelectorAll('.gal figure').forEach(function(f){
+  f.appendChild(btn('+ أضف للسلة',function(){
+    var n=f.querySelector('figcaption').textContent;cart[n]=(cart[n]||0)+1;render();
+  })).className='add';
+});
+$('openCart').addEventListener('click',function(){$('cart').classList.add('open')});
+$('closeCart').addEventListener('click',function(){$('cart').classList.remove('open')});
+$('cart').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')});
+$('cname').addEventListener('input',link);$('cnote').addEventListener('input',link);
+render();
+})();
+</script>
+</body>
+  </html>
