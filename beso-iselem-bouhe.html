@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beso Iselem Bouhe</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8f3;--text:#3b2230;--accent:#d6336c;--soft:#ffe3ec;--border:#f2d6df}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tajawal,Arial,sans-serif;line-height:1.7}
+header{text-align:center;padding:15px;background:white;border-bottom:1px solid var(--border)}
+.brand{font-family:'Great Vibes',cursive;font-size:2.5rem;color:var(--accent);direction:ltr}
+.hero{text-align:center;padding:38px 18px;background:linear-gradient(180deg,var(--soft),var(--bg))}
+.hero h1{font-size:2rem;margin:5px}
+main{max-width:1100px;margin:auto;padding:28px 16px}
+h2{text-align:center}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.product{background:white;border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 5px 18px #57243a0b}
+.product img{width:100%;height:210px;object-fit:cover;display:block}
+.info{padding:14px}
+.product h3{margin:0 0 5px}
+.description{color:#7a5d6b}
+.price{color:var(--accent);font-weight:800}
+.state{text-align:center;padding:25px;background:white;border-radius:14px}
+.contact{text-align:center;background:var(--soft);border-radius:20px;padding:22px;margin-top:30px}
+.contact a{display:inline-block;background:var(--accent);color:white;text-decoration:none;padding:9px 22px;border-radius:30px}
+footer{text-align:center;padding:18px;color:#7a5d6b}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">Beso</div>
+<div>for Sweet &amp; Milk Bar</div>
+</header>
+<section class="hero">
+<div style="font-size:2.2rem">🎂 🍓 🥤</div>
+<h1>مرحباً بكم في Beso</h1>
+<p>تصفحوا منتجاتنا واختاروا ما يناسبكم.</p>
+</section>
+<main>
+<h2>قائمة المنتجات</h2>
+<div id="status" class="state">جارٍ تحميل المنتجات...</div>
+<div id="products" class="products"></div>
+<section class="contact">
+<h2>هل ترغب في الطلب؟</h2>
+<p>يسعدنا استقبال طلباتكم واستفساراتكم.</p>
+<a href="https://wa.me/22242745477" target="_blank">تواصل عبر واتساب</a>
+</section>
+</main>
+<footer>© Beso for Sweet &amp; Milk Bar — جميع الحقوق محفوظة</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://skymkdyuymsggrkaxvtc.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_iUR57ltirG6i-QHQ1rwmpQ_dWV53qVq';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
+const statusBox=document.getElementById('status');
+const productsBox=document.getElementById('products');
+
+async function loadProducts(){
+ const {data,error}=await db.from('products')
+ .select('id,name,price,image_url,description,created_at')
+ .order('created_at',{ascending:false});
+
+ if(error){
+  statusBox.textContent='تعذر تحميل المنتجات حالياً.';
+  console.error(error);
+  return;
+ }
+ if(!data||data.length===0){
+  statusBox.textContent='لا توجد منتجات معروضة حالياً.';
+  return;
+ }
+ statusBox.remove();
+ data.forEach(product=>{
+  const card=document.createElement('article');
+  card.className='product';
+  if(product.image_url){
+   const img=document.createElement('img');
+   img.src=product.image_url;
+   img.alt=product.name||'صورة المنتج';
+   img.loading='lazy';
+   img.onerror=()=>img.remove();
+   card.appendChild(img);
+  }
+  const info=document.createElement('div');
+  info.className='info';
+  const name=document.createElement('h3');
+  name.textContent=product.name||'منتج';
+  info.appendChild(name);
+  if(product.description){
+   const desc=document.createElement('p');
+   desc.className='description';
+   desc.textContent=product.description;
+   info.appendChild(desc);
+  }
+  if(product.price!==null&&product.price!==undefined&&product.price!==''){
+   const price=document.createElement('div');
+   price.className='price';
+   price.textContent=product.price+' أوقية';
+   info.appendChild(price);
+  }
+  card.appendChild(info);
+  productsBox.appendChild(card);
+ });
+}
+loadProducts();
+</script>
+</body>
+</html>
