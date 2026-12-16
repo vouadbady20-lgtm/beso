@@ -188,5 +188,202 @@ $('cname').addEventListener('input',link);$('cnote').addEventListener('input',li
 render();
 })();
 </script>
+
+<!-- BESO ADMIN PANEL -->
+<div style="text-align:center;padding:20px">
+  <button onclick="document.getElementById('besoAdmin').style.display='block'">
+    إدارة المنتجات
+  </button>
+</div>
+
+<div id="besoAdmin" style="display:none;padding:20px;background:#fff0f5;direction:rtl">
+  <h2>لوحة إدارة BESO</h2>
+  <button onclick="document.getElementById('besoAdmin').style.display='none'">إغلاق</button>
+
+  <div id="adminLogin">
+    <input id="adminEmail" type="email" placeholder="البريد الإلكتروني">
+    <input id="adminPassword" type="password" placeholder="كلمة المرور">
+    <button id="loginBtn">تسجيل الدخول</button>
+  </div>
+
+  <div id="adminTools" style="display:none">
+    <h3>إضافة أو تعديل منتج</h3>
+    <input id="pName" placeholder="اسم المنتج">
+    <input id="pPrice" type="number" placeholder="السعر">
+    <textarea id="pDesc" placeholder="وصف المنتج"></textarea>
+    <input id="pImage" type="file" accept="image/*">
+    <button id="saveProduct">حفظ المنتج</button>
+    <button id="logoutBtn">تسجيل الخروج</button>
+    <h3>المنتجات الحالية</h3>
+    <div id="adminProducts"></div>
+  </div>
+  <p id="adminMessage"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  const db = supabase.createClient(
+    'https://skymkdyuymsggrkaxvtc.supabase.co',
+    'sb_publishable_iUR57ltirG6i-QHQ1rwmpQ_dWV53qVq'
+  );
+
+  let editing = null;
+  const $ = id => document.getElementById(id);
+  const message = t => $('adminMessage').textContent = t;
+
+  async function loadProducts(){
+    const {data,error} = await db.from('products').select('*').order('created_at');
+    if(error){message(error.message);return;}
+
+    const gallery = document.querySelector('.gal');
+    data.forEach(p => {
+      if(document.getElementById('product-'+p.id)) return;
+
+      const f = document.createElement('figure');
+      f.id = 'product-'+p.id;
+
+      const ph = document.createElement('div');
+      ph.className = 'ph';
+
+      if(p.image_url){
+        const im = document.createElement('img');
+        im.src = p.image_url;
+        im.alt = p.name;
+        ph.appendChild(im);
+      }
+
+      const cap = document.createElement('figcaption');
+      cap.textContent = p.name+' — '+p.price;
+
+      const desc = document.createElement('p');
+      desc.textContent = p.description || '';
+
+      const order = document.createElement('a');
+      order.className = 'btn';
+      order.style.display = 'block';
+      order.style.marginTop = '10px';
+      order.textContent = 'اطلب عبر واتساب';
+      order.href = 'https://wa.me/22242745477?text=' +
+        encodeURIComponent('السلام عليكم، أريد طلب '+p.name+' بسعر '+p.price);
+
+      f.append(ph,cap,desc,order);
+      gallery.appendChild(f);
+    });
+  }
+
+  async function showAdminProducts(){
+    const {data,error} = await db.from('products').select('*').order('created_at');
+    if(error){message(error.message);return;}
+
+    $('adminProducts').innerHTML = '';
+
+    data.forEach(p => {
+      const d = document.createElement('div');
+      d.style.padding = '12px';
+      d.style.borderBottom = '1px solid #ccc';
+
+      const name = document.createElement('b');
+      name.textContent = p.name+' — '+p.price;
+
+      const edit = document.createElement('button');
+      edit.textContent = 'تعديل';
+      edit.onclick = () => {
+        editing = p.id;
+        $('pName').value = p.name;
+        $('pPrice').value = p.price;
+        $('pDesc').value = p.description || '';
+        message('عدّل البيانات ثم اضغط حفظ المنتج');
+      };
+
+      const del = document.createElement('button');
+      del.textContent = 'حذف';
+      del.onclick = async () => {
+        if(!confirm('هل تريد حذف هذا المنتج؟')) return;
+        const {error} = await db.from('products').delete().eq('id',p.id);
+        if(error){message(error.message);return;}
+        document.getElementById('product-'+p.id)?.remove();
+        showAdminProducts();
+      };
+
+      d.append(name,edit,del);
+      $('adminProducts').appendChild(d);
+    });
+  }
+
+  $('loginBtn').onclick = async () => {
+    const {error} = await db.auth.signInWithPassword({
+      email: $('adminEmail').value,
+      password: $('adminPassword').value
+    });
+
+    if(error){message(error.message);return;}
+
+    $('adminLogin').style.display = 'none';
+    $('adminTools').style.display = 'block';
+    showAdminProducts();
+  };
+
+  $('saveProduct').onclick = async () => {
+    const name = $('pName').value.trim();
+    const price = Number($('pPrice').value);
+
+    if(!name || !$('pPrice').value){
+      message('أدخل اسم المنتج والسعر');
+      return;
+    }
+
+    let image_url = null;
+    const file = $('pImage').files[0];
+
+    if(file){
+      const path = Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+      const {error} = await db.storage.from('product-images').upload(path,file);
+      if(error){message(error.message);return;}
+
+      image_url = db.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+    }
+
+    const product = {
+      name,
+      price,
+      description: $('pDesc').value,
+      ...(image_url ? {image_url} : {})
+    };
+
+    let result;
+
+    if(editing){
+      result = await db.from('products').update(product).eq('id',editing);
+    }else{
+      result = await db.from('products').insert(product);
+    }
+
+    if(result.error){message(result.error.message);return;}
+
+    message('تم حفظ المنتج بنجاح');
+    editing = null;
+    $('pName').value = '';
+    $('pPrice').value = '';
+    $('pDesc').value = '';
+    $('pImage').value = '';
+
+    document.querySelectorAll('.gal figure[id^="product-"]').forEach(e=>e.remove());
+
+    await loadProducts();
+    showAdminProducts();
+  };
+
+  $('logoutBtn').onclick = async () => {
+    await db.auth.signOut();
+    $('adminTools').style.display = 'none';
+    $('adminLogin').style.display = 'block';
+    message('تم تسجيل الخروج');
+  };
+
+  loadProducts();
+})();
+</script>
+
 </body>
   </html>
