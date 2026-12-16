@@ -4,29 +4,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beso Iselem Bouhe</title>
+<title>Beso for Sweet & Milk Bar</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff8f3;--text:#3b2230;--accent:#d6336c;--soft:#ffe3ec;--border:#f2d6df}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Tajawal,Arial,sans-serif;line-height:1.7}
-header{text-align:center;padding:15px;background:white;border-bottom:1px solid var(--border)}
-.brand{font-family:'Great Vibes',cursive;font-size:2.5rem;color:var(--accent);direction:ltr}
-.hero{text-align:center;padding:38px 18px;background:linear-gradient(180deg,var(--soft),var(--bg))}
-.hero h1{font-size:2rem;margin:5px}
-main{max-width:1100px;margin:auto;padding:28px 16px}
-h2{text-align:center}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
-.product{background:white;border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 5px 18px #57243a0b}
-.product img{width:100%;height:210px;object-fit:cover;display:block}
-.info{padding:14px}
-.product h3{margin:0 0 5px}
-.description{color:#7a5d6b}
-.price{color:var(--accent);font-weight:800}
-.state{text-align:center;padding:25px;background:white;border-radius:14px}
-.contact{text-align:center;background:var(--soft);border-radius:20px;padding:22px;margin-top:30px}
-.contact a{display:inline-block;background:var(--accent);color:white;text-decoration:none;padding:9px 22px;border-radius:30px}
-footer{text-align:center;padding:18px;color:#7a5d6b}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tajawal,Arial,sans-serif;line-height:1.6}
+header{text-align:center;padding:10px;background:white;border-bottom:1px solid var(--border)}
+.brand{font-family:'Great Vibes',cursive;font-size:2.3rem;color:var(--accent);direction:ltr}
+.hero{text-align:center;padding:22px 12px;background:linear-gradient(180deg,var(--soft),var(--bg))}
+.hero h1{font-size:1.55rem;margin:5px}
+main{max-width:1100px;margin:auto;padding:18px 12px}
+h2{text-align:center;font-size:1.3rem}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product{background:white;border:1px solid var(--border);border-radius:13px;overflow:hidden;box-shadow:0 3px 12px #57243a0b}
+.product img{width:100%;height:125px;object-fit:cover;display:block;background:#fff0f5}
+.info{padding:9px}
+.product h3{font-size:.9rem;margin:0 0 5px;line-height:1.4}
+.description{font-size:.75rem;color:#7a5d6b;margin:4px 0}
+.price{font-size:.9rem;color:var(--accent);font-weight:800;margin:5px 0}
+.add{width:100%;border:0;border-radius:20px;background:var(--accent);color:white;padding:8px;font-family:inherit;font-weight:700;cursor:pointer}
+.state{text-align:center;padding:20px;background:white;border-radius:14px}
+.cart{background:white;border:1px solid var(--border);border-radius:16px;padding:14px;margin-top:22px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--border);padding:10px 0}
+.cart-name{font-weight:700;font-size:.9rem}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{border:0;background:var(--soft);color:var(--accent);font-size:1.1rem;width:30px;height:30px;border-radius:50%;font-weight:bold}
+.total{font-size:1.1rem;font-weight:800;color:var(--accent);text-align:center;margin:14px 0}
+.order{width:100%;border:0;background:#20a45a;color:white;padding:12px;border-radius:25px;font-family:inherit;font-size:1rem;font-weight:800}
+.contact{text-align:center;background:var(--soft);border-radius:18px;padding:18px;margin-top:25px}
+.contact a{display:inline-block;background:var(--accent);color:white;text-decoration:none;padding:9px 20px;border-radius:25px}
+footer{text-align:center;padding:16px;color:#7a5d6b;font-size:.85rem}
+@media(min-width:650px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}.product img{height:145px}}
 </style>
 </head>
 <body>
@@ -34,22 +43,34 @@ footer{text-align:center;padding:18px;color:#7a5d6b}
 <div class="brand">Beso</div>
 <div>for Sweet &amp; Milk Bar</div>
 </header>
+
 <section class="hero">
-<div style="font-size:2.2rem">🎂 🍓 🥤</div>
+<div style="font-size:2rem">🎂 🍓 🥤</div>
 <h1>مرحباً بكم في Beso</h1>
-<p>تصفحوا منتجاتنا واختاروا ما يناسبكم.</p>
+<p>تصفحوا منتجاتنا وأضيفوا اختياراتكم إلى السلة.</p>
 </section>
+
 <main>
 <h2>قائمة المنتجات</h2>
 <div id="status" class="state">جارٍ تحميل المنتجات...</div>
 <div id="products" class="products"></div>
+
+<section class="cart">
+<h2>🛒 سلة مشترياتكم</h2>
+<div id="cartItems">السلة فارغة حالياً.</div>
+<div id="total" class="total"></div>
+<button class="order" onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
+</section>
+
 <section class="contact">
-<h2>هل ترغب في الطلب؟</h2>
-<p>يسعدنا استقبال طلباتكم واستفساراتكم.</p>
+<h2>هل ترغب في الاستفسار؟</h2>
+<p>يسعدنا استقبال طلباتكم.</p>
 <a href="https://wa.me/22242745477" target="_blank">تواصل عبر واتساب</a>
 </section>
 </main>
+
 <footer>© Beso for Sweet &amp; Milk Bar — جميع الحقوق محفوظة</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL='https://skymkdyuymsggrkaxvtc.supabase.co';
@@ -58,6 +79,15 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
 const statusBox=document.getElementById('status');
 const productsBox=document.getElementById('products');
+const cartItems=document.getElementById('cartItems');
+const totalBox=document.getElementById('total');
+
+let products=[];
+let cart={};
+
+function formatPrice(value){
+ return Number(value).toLocaleString('en-US');
+}
 
 async function loadProducts(){
  const {data,error}=await db.from('products')
@@ -69,44 +99,156 @@ async function loadProducts(){
   console.error(error);
   return;
  }
+
  if(!data||data.length===0){
   statusBox.textContent='لا توجد منتجات معروضة حالياً.';
   return;
  }
+
+ products=data;
  statusBox.remove();
+
  data.forEach(product=>{
   const card=document.createElement('article');
   card.className='product';
-  if(product.image_url){
-   const img=document.createElement('img');
-   img.src=product.image_url;
-   img.alt=product.name||'صورة المنتج';
-   img.loading='lazy';
-   img.onerror=()=>img.remove();
-   card.appendChild(img);
-  }
+
+  const img=document.createElement('img');
+  img.alt=product.name||'صورة المنتج';
+  img.loading='lazy';
+  img.src=product.image_url||'https://placehold.co/400x300/ffe3ec/d6336c?text=Beso';
+  img.onerror=()=>{img.src='https://placehold.co/400x300/ffe3ec/d6336c?text=Beso'};
+  card.appendChild(img);
+
   const info=document.createElement('div');
   info.className='info';
+
   const name=document.createElement('h3');
   name.textContent=product.name||'منتج';
   info.appendChild(name);
+
   if(product.description){
    const desc=document.createElement('p');
    desc.className='description';
    desc.textContent=product.description;
    info.appendChild(desc);
   }
-  if(product.price!==null&&product.price!==undefined&&product.price!==''){
-   const price=document.createElement('div');
-   price.className='price';
-   price.textContent=product.price+' أوقية';
-   info.appendChild(price);
-  }
+
+  const price=document.createElement('div');
+  price.className='price';
+  price.textContent=formatPrice(product.price)+' أوقية جديدة';
+  info.appendChild(price);
+
+  const add=document.createElement('button');
+  add.className='add';
+  add.textContent='أضف إلى السلة';
+  add.onclick=()=>changeQuantity(product.id,1);
+  info.appendChild(add);
+
   card.appendChild(info);
   productsBox.appendChild(card);
  });
 }
+
+function changeQuantity(id,change){
+ const product=products.find(p=>String(p.id)===String(id));
+ if(!product)return;
+
+ const current=cart[id]||0;
+ const next=current+change;
+
+ if(next<=0)delete cart[id];
+ else cart[id]=next;
+
+ renderCart();
+}
+
+function renderCart(){
+ const ids=Object.keys(cart);
+
+ if(ids.length===0){
+  cartItems.textContent='السلة فارغة حالياً.';
+  totalBox.textContent='';
+  return;
+ }
+
+ cartItems.innerHTML='';
+ let total=0;
+
+ ids.forEach(id=>{
+  const product=products.find(p=>String(p.id)===String(id));
+  if(!product)return;
+
+  const quantity=cart[id];
+  const price=Number(product.price)||0;
+  const subtotal=price*quantity;
+  total+=subtotal;
+
+  const row=document.createElement('div');
+  row.className='cart-row';
+
+  const details=document.createElement('div');
+  const name=document.createElement('div');
+  name.className='cart-name';
+  name.textContent=product.name;
+
+  const sub=document.createElement('small');
+  sub.textContent=formatPrice(subtotal)+' أوقية';
+
+  details.append(name,sub);
+
+  const controls=document.createElement('div');
+  controls.className='qty';
+
+  const minus=document.createElement('button');
+  minus.textContent='−';
+  minus.onclick=()=>changeQuantity(id,-1);
+
+  const count=document.createElement('strong');
+  count.textContent=quantity;
+
+  const plus=document.createElement('button');
+  plus.textContent='+';
+  plus.onclick=()=>changeQuantity(id,1);
+
+  controls.append(minus,count,plus);
+  row.append(details,controls);
+  cartItems.appendChild(row);
+ });
+
+ totalBox.textContent='المجموع: '+formatPrice(total)+' أوقية جديدة';
+}
+
+function sendOrder(){
+ const ids=Object.keys(cart);
+
+ if(ids.length===0){
+  alert('يرجى إضافة منتج واحد على الأقل إلى السلة.');
+  return;
+ }
+
+ let total=0;
+ let message='مرحباً Beso، أريد تأكيد الطلب التالي:\n\n';
+
+ ids.forEach(id=>{
+  const product=products.find(p=>String(p.id)===String(id));
+  if(!product)return;
+
+  const quantity=cart[id];
+  const subtotal=(Number(product.price)||0)*quantity;
+  total+=subtotal;
+
+  message+='• '+product.name+'\n';
+  message+='الكمية: '+quantity+'\n';
+  message+='السعر: '+formatPrice(subtotal)+' أوقية\n\n';
+ });
+
+ message+='المجموع الكلي: '+formatPrice(total)+' أوقية جديدة';
+ const url='https://wa.me/22242745477?text='+encodeURIComponent(message);
+ window.open(url,'_blank');
+}
+
 loadProducts();
 </script>
 </body>
 </html>
+
